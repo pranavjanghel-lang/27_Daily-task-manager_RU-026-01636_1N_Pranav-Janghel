@@ -13,7 +13,7 @@ PRIORITY_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 tasks = []  # list of dictionaries
 
 
-# ---------- File handling ----------
+
 def load_tasks():
     """Load tasks from the file at program start."""
     tasks.clear()
@@ -39,7 +39,7 @@ def save_tasks():
             f.write(f"{t['id']}|{t['title']}|{t['priority']}|{t['due']}|{t['status']}\n")
 
 
-# ---------- Helpers ----------
+
 def next_id():
     """Task IDs start from T101 and always increase."""
     if not tasks:
@@ -67,7 +67,7 @@ def count_pending():
     return sum(1 for t in tasks if t["status"] == "Pending")
 
 
-# ---------- Main features ----------
+
 def add_task():
     title = input("Title: ").strip().replace("|", "/")
     if not title:
@@ -129,7 +129,7 @@ def complete_task():
     print(f"Task {task_id} not found.")
 
 
-# ---------- Menu ----------
+
 def main():
     load_tasks()
     while True:
